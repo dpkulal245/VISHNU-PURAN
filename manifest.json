@@ -1,24 +1,62 @@
 {
-  "name": "The Vishnu Purana \u2014 Interactive Study Companion",
+  "id": "/VISHNU-PURAN/",
+  "name": "The Vishnu Purana — Interactive Study Companion",
   "short_name": "Vishnu Purana",
   "description": "Interactive reader, cosmography explorer, and study companion for H.H. Wilson's 1840 translation of The Vishnu Purana.",
-  "start_url": "./index.html",
+  "start_url": "/VISHNU-PURAN/index.html",
+  "scope": "/VISHNU-PURAN/",
   "display": "standalone",
   "background_color": "#FAF6EE",
   "theme_color": "#1E3A5F",
   "orientation": "any",
   "icons": [
     {
-      "src": "./icons/icon-192x192.png",
+      "src": "https://dpkulal245.github.io/VISHNU-PURAN/icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./icons/icon-512x512.png",
+      "src": "https://dpkulal245.github.io/VISHNU-PURAN/icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "https://dpkulal245.github.io/VISHNU-PURAN/assets/varaha-avatar.png",
+      "sizes": "1376x768",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Varaha Avatar Puranic Cosmography"
+    },
+    {
+      "src": "https://dpkulal245.github.io/VISHNU-PURAN/assets/krishna-govardhana.png",
+      "sizes": "1376x768",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Lord Krishna Lifting Mount Govardhana"
+    }
   ]
 }
+```[cite: 826]
+
+---
+
+### 2. Update `<head>` in `index.html`
+Make sure your HTML header links match the absolute repository URLs:
+
+```html
+<link rel="manifest" href="/VISHNU-PURAN/manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="/VISHNU-PURAN/icons/icon-192x192.png" />
+<link rel="apple-touch-icon" href="/VISHNU-PURAN/icons/icon-192x192.png" />
+```[cite: 823]
+
+---
+
+### Why this clears all 5 warnings:
+1. **Fix icon links & types:** Changing relative paths (`./icons/...`) to absolute GitHub Pages URLs (`[https://dpkulal245.github.io/VISHNU-PURAN/icons/](https://dpkulal245.github.io/VISHNU-PURAN/icons/)...`) with explicit `"type": "image/png"`[cite: 826].
+2. **Fix icon sizes:** Ensuring `192x192` and `512x512` match exact PNG dimensions[cite: 826].
+3. **Add screenshots:** Included wide Puranic illustration screenshots (`varaha-avatar.png` and `krishna-govardhana.png`)[cite: 826].
+4. **Add app ID (`id`):** Added `"id": "/VISHNU-PURAN/"` so browsers and OSes uniquely identify your PWA across URL updates[cite: 826].
