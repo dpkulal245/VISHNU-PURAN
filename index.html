@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Vishnu Purana — H.H. Wilson (1840) Study Companion</title>
+  <meta name="theme-color" content="#1E3A5F" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192x192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192x192.png" />
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #F3ECE0;
+      --surface-elevated: #FFFDF9;
+      --text: #2A241E;
+      --text-muted: #665B4F;
+      --accent: #1E3A5F;
+      --accent-soft: rgba(30, 58, 95, 0.1);
+      --gold: #B68428;
+      --border: #DFD5C5;
+      --font-size: 17px;
+      --line-height: 1.72;
+    }
+    [data-theme="light"] {
+      --bg: #FFFFFF;
+      --surface: #F5F7FA;
+      --surface-elevated: #FFFFFF;
+      --text: #1A202C;
+      --text-muted: #5A6577;
+      --accent: #1E3A5F;
+      --accent-soft: rgba(30, 58, 95, 0.08);
+      --gold: #B68428;
+      --border: #E2E8F0;
+    }
+    [data-theme="dark"] {
+      --bg: #12161E;
+      --surface: #1A202C;
+      --surface-elevated: #212938;
+      --text: #E6E1D6;
+      --text-muted: #9BA3B0;
+      --accent: #7FB3E8;
+      --accent-soft: rgba(127, 179, 232, 0.14);
+      --gold: #E0B253;
+      --border: #2D3748;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      transition: background 0.25s, color 0.25s;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+    }
+    .brand h1 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .btn {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: all 0.15s;
+    }
+    .btn:hover, .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    [data-theme="dark"] .btn.active {
+      color: #12161E;
+    }
+    nav.tabs {
+      max-width: 1120px;
+      margin: 1rem auto 0;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    main {
+      max-width: 1120px;
+      margin: 1.5rem auto 4rem;
+      padding: 0 1.5rem;
+    }
+    .search-bar {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .book-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .book-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .badge {
+      display: inline-block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .book-title {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin: 0.35rem 0;
+    }
+    .book-summary {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .illustration-box {
+      margin: 1rem 0 1.25rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .illustration-box img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+    .illustration-caption {
+      padding: 0.65rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .chapter-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+    .chapter-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .chapter-item:hover {
+      border-color: var(--accent);
+    }
+    .chapter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .chapter-title {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .chapter-pages {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+      white-space: nowrap;
+    }
+    .chapter-detail {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      display: none;
+    }
+    .chapter-item.open .chapter-detail {
+      display: block;
+    }
+    .excerpt {
+      margin-top: 0.65rem;
+      padding: 0.75rem 1rem;
+      border-left: 3px solid var(--gold);
+      background: var(--surface-elevated);
+      font-style: italic;
+    }
+    .note-box {
+      width: 100%;
+      margin-top: 0.65rem;
+      padding: 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .tool-panel {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .tool-panel h3 {
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .hidden { display: none !important; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./icons/icon-192x192.png" alt="Lord Vishnu Icon" />
+        <div>
+          <h1>The Vishnu Purana</h1>
+          <p>H.H. Wilson 1840 Translation &bull; Interactive Study Companion</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn active" data-theme-btn="sepia" onclick="setTheme('sepia', this)">Sepia</button>
+        <button class="btn" data-theme-btn="light" onclick="setTheme('light', this)">Light</button>
+        <button class="btn" data-theme-btn="dark" onclick="setTheme('dark', this)">Night</button>
+        <button class="btn" onclick="changeFont(-1)">A-</button>
+        <button class="btn" onclick="changeFont(1)">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('books', this)">Books &amp; Chapters</button>
+    <button class="tab-btn" onclick="switchTab('time', this)">Cosmic Time Converter</button>
+    <button class="tab-btn" onclick="switchTab('cosmos', this)">14 Lokas &amp; Cosmography</button>
+    <button class="tab-btn" onclick="switchTab('gallery', this)">Sacred Art Gallery</button>
+    <button class="tab-btn" onclick="switchTab('glossary', this)">Glossary &amp; Characters</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: BOOKS & CHAPTERS -->
+    <section id="tab-books">
+      <input type="text" id="searchInput" class="search-bar" placeholder="Search across Preface, Books I–VI, chapters, concepts, or sages..." oninput="renderBooks()" />
+      <div id="booksContainer"></div>
+    </section>
+
+    <!-- TAB 2: COSMIC TIME CONVERTER -->
+    <section id="tab-time" class="hidden">
+      <div class="tool-panel">
+        <h3>Vedic Cosmic Time Scale (Book I, Chapter III)</h3>
+        <p style="color:var(--text-muted); margin-bottom:1rem;">Enter a number of <strong>Mahayugas</strong> (Chatur-yugas) or <strong>Human Years</strong> to calculate traditional Puranic time spans.</p>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.25rem;">
+          <input type="number" id="mahaInput" value="1" min="0.0001" step="any" class="search-bar" style="max-width:240px; margin:0;" oninput="calcCosmicTime()" />
+          <span style="align-self:center; font-family:system-ui,sans-serif; font-size:0.9rem;">Mahayuga(s) (1 Mahayuga = 4,320,000 Human Years)</span>
+        </div>
+        <div id="timeOutput"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COSMOGRAPHY -->
+    <section id="tab-cosmos" class="hidden">
+      <div class="grid-2">
+        <div class="tool-panel">
+          <h3>Seven Dwipas &amp; Mount Meru (Book II)</h3>
+          <div class="illustration-box">
+            <img src="./assets/meru-cosmology.png" alt="Mount Meru and Seven Concentric Continents" />
+            <div class="illustration-caption">Mount Meru at the center of Jambudwipa, encircled by seven ring-shaped island continents and seven oceans.</div>
+          </div>
+          <p><strong>Seven Concentric Continents (Dwipas):</strong> Jambudwipa (surrounded by salt water), Plaksha (sugarcane juice), Salmala (wine), Kusa (clarified butter), Krauncha (curds), Saka (milk), and Pushkara (fresh water).</p>
+        </div>
+        <div class="tool-panel">
+          <h3>The Fourteen Lokas (Upper &amp; Lower Realms)</h3>
+          <div id="lokasList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GALLERY -->
+    <section id="tab-gallery" class="hidden">
+      <div class="grid-2">
+        <div class="book-card">
+          <div class="illustration-box">
+            <img src="./assets/vishnu-shesha.png" alt="Vishnu on Ananta Shesha" />
+            <div class="illustration-caption"><strong>Cosmic Creation (Book I):</strong> Narayana reclining on Ananta Shesha in the primeval waters as Brahma emerges upon the lotus.</div>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="illustration-box">
+            <img src="./assets/varaha-avatar.png" alt="Varaha Avatar" />
+            <div class="illustration-caption"><strong>Varaha Avatara (Book I, Ch. IV):</strong> The divine boar lifts Prithivi (Earth) from the depths of the cosmic ocean on his tusks.</div>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="illustration-box">
+            <img src="./assets/meru-cosmology.png" alt="Puranic Cosmography" />
+            <div class="illustration-caption"><strong>Puranic Cosmography (Book II):</strong> Golden Mount Meru surrounded by the seven Dwipas and seven oceans.</div>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="illustration-box">
+            <img src="./assets/krishna-govardhana.png" alt="Krishna Lifting Mount Govardhana" />
+            <div class="illustration-caption"><strong>Lifting Mount Govardhana (Book V, Ch. XI):</strong> Young Krishna shelters the cowherds and cattle of Vraja from Indra's torrential storm.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: GLOSSARY -->
+    <section id="tab-glossary" class="hidden">
+      <input type="text" id="glossarySearch" class="search-bar" placeholder="Filter Sanskrit terms, deities, sages, and dynasties..." oninput="renderGlossary()" />
+      <div id="glossaryContainer" class="grid-2"></div>
+    </section>
+  </main>
+
+  <footer>
+    The Vishnu Purana: A System of Hindu Mythology and Tradition &bull; Translated by Horace Hayman Wilson (1840)
+  </footer>
+
+  <script>
+    const PURANA_DATA = [
+      {
+        id: "preface",
+        badge: "Preface (pp. i–cxvii)",
+        title: "H.H. Wilson's Historical & Critical Introduction",
+        summary: "Examines the antiquity of the Puranas, the Pancha-lakshana (five distinguishing topics), comparison of the 18 Mahapuranas, and the manuscript tradition.",
+        image: null,
+        chapters: [
+          { num: "Preface I", title: "Origin & Character of the Puranas", pages: "pp. i–xxxv", summary: "Defines the five traditional marks of a Purana: Sarga (creation), Pratisarga (re-creation), Vansa (genealogy), Manwantara (cosmic ages), and Vansanucharita (dynastic history).", excerpt: "A Purana has five characteristic topics: primary creation, secondary creation, genealogy of gods and patriarchs, reigns of the Manus, and history of royal dynasties." },
+          { num: "Preface II", title: "Survey of the Eighteen Puranas", pages: "pp. xxxvi–cxvii", summary: "Analyzes the classification into Sattvika, Rajasika, and Tamasika Puranas and explains why the Vishnu Purana best preserves the ancient Pancha-lakshana structure.", excerpt: "Of the whole series, the Vishnu Purana most closely conforms to the definition of a Pancha-lakshana Purana." }
+        ]
+      },
+      {
+        id: "book1",
+        badge: "Book I (pp. 1–159)",
+        title: "Primary Creation, Cosmic Time & Legends of Devotees",
+        summary: "Narrated by Sage Parasara to Maitreya: evolution of Prakriti, Mahat, and the elements; Varaha rescuing Earth; cosmic time; Dhruva, Prithu, and Prahlada.",
+        image: { src: "./assets/varaha-avatar.png", caption: "Varaha Avatara lifting the Earth globe out of the primeval waters (Book I, Chapter IV)." },
+        chapters: [
+          { num: "Ch. I–II", title: "Invocation & Primary Creation (Sarga)", pages: "pp. 1–21", summary: "Maitreya questions Parasara on the origin and dissolution of the universe. Evolution of Pradhana (primordial matter), Purusha (spirit), Mahat (intellect), Ahankara (egotism), and the five Tanmatras.", excerpt: "The world was produced from Vishnu; it exists in him; he is the cause of its continuance and cessation; he is the world." },
+          { num: "Ch. III–IV", title: "Measure of Time & The Varaha Avatara", pages: "pp. 22–35", summary: "Defines units of time from Nimesha to a Kalpa (a day of Brahma). Narayana assumes the form of the divine boar (Varaha) to raise Earth from the waters.", excerpt: "Having determined to raise the earth from the waters, the supreme lord assumed the form of a boar, and plunged into the ocean." },
+          { num: "Ch. VII–IX", title: "Creation of Sages & Churning of the Ocean", pages: "pp. 49–82", summary: "Creation of the mind-born sons of Brahma (Sanaka, Marichi, Atri, etc.), Daksha's lineage, and the Samudra Manthana yielding Lakshmi, Dhanwantari, and Amrita.", excerpt: "Seated on a full-blown lotus, and holding a water-lily in her hand, the goddess Sri, radiant with beauty, rose from the waves." },
+          { num: "Ch. XI–XIII", title: "Legends of Dhruva & King Prithu", pages: "pp. 88–112", summary: "Prince Dhruva's fierce austerity earns him the exalted Pole Star station; King Vena's tyranny ends and Prithu levels the earth to restore agriculture and dharma.", excerpt: "That exalted station which Dhruva obtained endures as long as the sun and moon endure." },
+          { num: "Ch. XVII–XX", title: "Prahlada & Hiranyakasipu", pages: "pp. 126–152", summary: "Young Prahlada's unwavering devotion to Hari withstands fire, weapons, elephants, and ocean depths, culminating in the triumph of divine grace.", excerpt: "Since Vishnu is present in every creature, let the wise man regard all beings with equal benevolence." }
+        ]
+      },
+      {
+        id: "book2",
+        badge: "Book II (pp. 160–248)",
+        title: "Cosmography, Geography of Bharata-varsha & Astronomy",
+        summary: "Detailed geography of the seven concentric continents (Dwipas) around Mount Meru, Bharata-varsha, Patala, Narakas, planetary chariots, and the story of Jadabharata.",
+        image: { src: "./assets/meru-cosmology.png", caption: "Mount Meru surrounded by the seven Dwipas and seven oceans (Book II, Chapters II–IV)." },
+        chapters: [
+          { num: "Ch. I–IV", title: "Priyavrata's Sons, Mount Meru & Seven Dwipas", pages: "pp. 160–200", summary: "Division of the earth into seven Dwipas (Jambu, Plaksha, Salmala, Kusa, Krauncha, Saka, Pushkara) separated by seven oceans, with golden Meru as the world axis.", excerpt: "Jambudwipa is in the center of all these; and in the center of this continent is the golden mountain Meru." },
+          { num: "Ch. V–VI", title: "Patala (Subterranean Realms) & Narakas", pages: "pp. 201–211", summary: "Describes the seven splendid lower regions (Atala, Vitala, Nitala, Gabhastimat, Mahatala, Sutala, Patala) supported by Sesha, followed by the karmic hells and atonement through remembrance of Hari.", excerpt: "Below the earth are seven regions, each extending ten thousand yojanas, adorned with magnificent palaces of Nagas and Daityas." },
+          { num: "Ch. VII–XII", title: "Celestial Spheres, Solar Chariot & Ganges", pages: "pp. 212–235", summary: "Describes Bhuvarloka, Swarloka, Maharloka, Janaloka, Tapoloka, and Satyaloka; the Sun's one-wheeled chariot; and the descent of the Ganga from Vishnu's foot.", excerpt: "The celestial Ganges issues from the nail of the great toe of Vishnu's left foot, and is received by Dhruva." },
+          { num: "Ch. XIII–XVI", title: "Bharata & Ribhu (Non-Dual Wisdom)", pages: "pp. 236–248", summary: "King Bharata's rebirth as a deer and then as the silent sage Jadabharata, imparting the realization of the unity of the individual soul with the Supreme Spirit.", excerpt: "As one wind entering different flutes produces varied notes, so the one universal spirit appears manifold." }
+        ]
+      },
+      {
+        id: "book3",
+        badge: "Book III (pp. 249–344)",
+        title: "Manwantaras, Division of the Vedas & Social Dharma",
+        summary: "The fourteen Manus, Vyasa's arrangement of the four Vedas and eighteen Puranas, duties of the four Varnas and Ashramas, Sraddha rites, and the parable of Mayamoha.",
+        image: null,
+        chapters: [
+          { num: "Ch. I–II", title: "The Fourteen Manwantaras", pages: "pp. 249–269", summary: "Lists past, present (Vaivaswata), and future Manus along with their presiding Indras, Saptarishis, and divine incarnations.", excerpt: "In every Manwantara, Vishnu descends in a partial manifestation to preserve the established order of the three worlds." },
+          { num: "Ch. III–VI", title: "Vyasa's Division of the Vedas & Puranas", pages: "pp. 270–292", summary: "Krishna Dwaipayana Vyasa divides the single Veda into Rig, Yajur, Sama, and Atharva, entrusting them to Paila, Vaisampayana, Jaimini, and Sumantu.", excerpt: "In every Dwapara age, Vishnu, in the person of Vyasa, divides the Veda into four branches for the benefit of mankind." },
+          { num: "Ch. VIII–XVI", title: "Varnashrama Dharma & Sraddha Rites", pages: "pp. 297–336", summary: "Outlines householder ethics, daily observances, hospitality, ancestral offerings (Sraddha), and purification rules.", excerpt: "He who honors guests, ancestors, deities, and all living beings fulfills the highest duty of the householder." },
+          { num: "Ch. XVII–XVIII", title: "Mayamoha & Heterodox Doctrines", pages: "pp. 337–344", summary: "Illustrates how delusion (Mayamoha) led the Asuras away from Vedic dharma, underscoring adherence to scriptural truth.", excerpt: "By forsaking the path of the Vedas, the Asuras lost their protective armor of righteousness." }
+        ]
+      },
+      {
+        id: "book4",
+        badge: "Book IV (pp. 345–490)",
+        title: "Royal Genealogies: Solar, Lunar & Future Dynasties",
+        summary: "Traces the Suryavansha (Ikshvaku, Mandhatri, Sagara, Rama) and Chandravansha (Pururavas, Yayati, Puru, Yadu, Kuru), concluding with prophetic dynasties of the Kali Age.",
+        image: null,
+        chapters: [
+          { num: "Ch. I–V", title: "The Solar Dynasty (Suryavansha)", pages: "pp. 345–391", summary: "From Vaivaswata Manu and Ikshvaku through Kakutstha, Harischandra, Sagara, Bhagiratha's descent of the Ganga, and Sri Rama of Ayodhya.", excerpt: "Through the austerities of Bhagiratha, the sacred Ganga descended to purify the sons of Sagara." },
+          { num: "Ch. VI–XV", title: "The Lunar Dynasty (Chandravansha)", pages: "pp. 392–445", summary: "From Soma (Moon) and Budha to Pururavas, Nahusha, Yayati, and the five lines of Yadu, Turvasu, Druhyu, Anu, and Puru.", excerpt: "From Puru descended the Bharatas and Kurus; from Yadu sprang the illustrious Vrishnis and Andhakas." },
+          { num: "Ch. XVI–XXIV", title: "Post-Mahabharata Kings & Kalki Prophecy", pages: "pp. 446–490", summary: "Traces Magadha, Nanda, Maurya, Sunga, and Gupta lines, describes the moral decline of Kali Yuga, and prophesies Kalki's restoration of Satya Yuga.", excerpt: "When the practices taught by the Vedas have nearly ceased, Kalki shall appear to re-establish righteousness upon earth." }
+        ]
+      },
+      {
+        id: "book5",
+        badge: "Book V (pp. 491–616)",
+        title: "The Life & Deeds of Sri Krishna",
+        summary: "The longest book of the Purana: Krishna's birth in Mathura, childhood in Gokula and Vrindavana, lifting Govardhana, defeat of Kansa, Dwaraka, and departure from earth.",
+        image: { src: "./assets/krishna-govardhana.png", caption: "Young Krishna lifting Mount Govardhana on his finger to shelter Vraja (Book V, Chapter XI)." },
+        chapters: [
+          { num: "Ch. I–VI", title: "Birth of Krishna & Childhood in Gokula", pages: "pp. 491–513", summary: "Earth appeals to Brahma; Vasudeva carries newborn Krishna across the Yamuna to Nanda and Yasoda; defeat of Putana, Sakatasura, and Trinavarta.", excerpt: "At the midnight hour of Krishna's birth, the quarters of the sky grew serene and the rivers flowed with crystal waters." },
+          { num: "Ch. VII–XIII", title: "Kaliya, Mount Govardhana & Rasa Lila", pages: "pp. 514–536", summary: "Subduing the serpent Kaliya in the Yamuna, lifting Mount Govardhana for seven days against Indra's storm, and the autumn Rasa dance.", excerpt: "Krishna plucked up the mountain Govardhana with one hand and held it aloft like an umbrella over the herdsmen." },
+          { num: "Ch. XIV–XXIII", title: "Arrival in Mathura & Fall of Kansa", pages: "pp. 537–568", summary: "Krishna and Balarama travel to Mathura on Akrura's chariot, defeat Chanura and Mushtika, slay Kansa, and study under Guru Sandipani.", excerpt: "Having freed his parents Vasudeva and Devaki, Krishna reinstated Ugrasena upon the throne of Mathura." },
+          { num: "Ch. XXIV–XXXVIII", title: "Dwaraka, Kurukshetra & Ascent to Vaikuntha", pages: "pp. 569–616", summary: "Founding of Dwaraka, marriage to Rukmini, defeat of Narakasura and Banasura, the end of the Yadava race at Prabhasa, and the dawn of Kali Yuga.", excerpt: "On the very day that Krishna departed from the earth, the dark Kali age descended upon the world." }
+        ]
+      },
+      {
+        id: "book6",
+        badge: "Book VI (pp. 617–665)",
+        title: "Cosmic Dissolution (Pralaya) & Final Liberation (Moksha)",
+        summary: "Details the four kinds of dissolution (Naimittika, Prakritika, Atyantika, Nitya), the nature of worldly suffering, and the path of Brahma-Yoga.",
+        image: { src: "./assets/vishnu-shesha.png", caption: "Narayana resting upon Ananta Shesha during cosmic dissolution (Book VI, Chapters III–IV)." },
+        chapters: [
+          { num: "Ch. I–IV", title: "Four Types of Cosmic Dissolution (Pralaya)", pages: "pp. 617–642", summary: "Explains occasional dissolution at the end of Brahma's day, elemental dissolution into Prakriti, individual liberation, and continuous dissolution.", excerpt: "When all elements re-enter their primordial source, Narayana alone reposes upon the boundless waters." },
+          { num: "Ch. V–VIII", title: "Path of Yoga & Union with Vasudeva", pages: "pp. 643–665", summary: "Khandikya instructs Kesidhwaja in contemplative Yoga—Yama, Niyama, Asana, Pranayama, Pratyahara, Dharana, Dhyana, and Samadhi—leading to Moksha.", excerpt: "That knowledge which unites the individual soul with the Supreme Brahma is true wisdom; all else is ignorance." }
+        ]
+      }
+    ];
+
+    const LOKAS_DATA = [
+      { name: "Satyaloka (Brahmaloka)", realm: "Upper", desc: "Abode of Brahma and liberated sages; free from rebirth." },
+      { name: "Tapoloka", realm: "Upper", desc: "Realm of Vairaja deities who cannot be consumed by cosmic fire." },
+      { name: "Janaloka", realm: "Upper", desc: "Abode of Sanaka and the pure mind-born sons of Brahma." },
+      { name: "Maharloka", realm: "Upper", desc: "Residence of Bhrigu and sages enduring across a Kalpa." },
+      { name: "Swarloka (Heaven)", realm: "Upper", desc: "Celestial sphere between the Sun and Dhruva (Pole Star)." },
+      { name: "Bhuvarloka", realm: "Upper", desc: "Atmospheric sphere extending from Earth up to the Sun." },
+      { name: "Bhuloka (Earth)", realm: "Middle", desc: "The terrestrial plane comprising the seven Dwipas and oceans." },
+      { name: "Atala, Vitala, Nitala, Gabhastimat, Mahatala, Sutala, Patala", realm: "Lower", desc: "Seven subterranean realms illuminated by the crest-jewels of great Nagas." }
+    ];
+
+    const GLOSSARY_DATA = [
+      { term: "Pancha-lakshana", cat: "Concept", def: "The five classical topics of a Purana: Sarga, Pratisarga, Vansa, Manwantara, and Vansanucharita." },
+      { term: "Pradhana / Prakriti", cat: "Philosophy", def: "Primordial undifferentiated matter possessing the three Gunas (Sattva, Rajas, Tamas)." },
+      { term: "Purusha", cat: "Philosophy", def: "Pure, eternal consciousness/spirit distinct from material nature." },
+      { term: "Varaha Avatara", cat: "Avatar", def: "Vishnu's cosmic boar incarnation that lifted Earth (Prithivi) from the primeval ocean." },
+      { term: "Kalpa", cat: "Cosmic Time", def: "One day of Brahma equal to 1,000 Mahayugas (4.32 billion human years)." },
+      { term: "Manwantara", cat: "Cosmic Time", def: "Reign of one Manu, lasting roughly 71 Mahayugas; 14 Manwantaras form one Kalpa." },
+      { term: "Jambudwipa", cat: "Cosmography", def: "The central continent surrounding Mount Meru, containing Bharata-varsha." },
+      { term: "Parasara & Maitreya", cat: "Sages", def: "The narrator (grandson of Vasishtha) and his disciple who dialogues throughout the Vishnu Purana." },
+      { term: "Prahlada", cat: "Devotee", def: "Son of Hiranyakasipu whose steadfast devotion to Vishnu overcame every ordeal." },
+      { term: "Jadabharata", cat: "Sage", def: "Former emperor Bharata reborn as an ascetic who taught King Rahugana non-dual truth." },
+      { term: "Suryavansha", cat: "Dynasty", def: "The Solar royal lineage descending from Vaivaswata Manu and Ikshvaku to Sri Rama." },
+      { term: "Chandravansha", cat: "Dynasty", def: "The Lunar royal lineage descending from Soma through Pururavas, Yayati, Puru, and Yadu." }
+    ];
+
+    let currentFont = 17;
+    function setTheme(theme, btn) {
+      if (theme === 'sepia') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', theme);
+      document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function changeFont(delta) {
+      currentFont = Math.min(22, Math.max(14, currentFont + delta));
+      document.documentElement.style.setProperty('--font-size', currentFont + 'px');
+    }
+
+    function switchTab(tab, btn) {
+      ['books', 'time', 'cosmos', 'gallery', 'glossary'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function saveNote(key, val) {
+      localStorage.setItem('vp_note_' + key, val);
+    }
+
+    function renderBooks() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const container = document.getElementById('booksContainer');
+      container.innerHTML = '';
+
+      PURANA_DATA.forEach(book => {
+        const matchingChapters = book.chapters.filter(ch =>
+          !q ||
+          book.title.toLowerCase().includes(q) ||
+          book.summary.toLowerCase().includes(q) ||
+          ch.title.toLowerCase().includes(q) ||
+          ch.summary.toLowerCase().includes(q) ||
+          ch.excerpt.toLowerCase().includes(q)
+        );
+        if (q && matchingChapters.length === 0) return;
+
+        const card = document.createElement('article');
+        card.className = 'book-card';
+
+        let imgHtml = '';
+        if (book.image) {
+          imgHtml = `
+            <div class="illustration-box">
+              <img src="${book.image.src}" alt="${book.title}" loading="lazy" />
+              <div class="illustration-caption">${book.image.caption}</div>
+            </div>`;
+        }
+
+        const chHtml = matchingChapters.map((ch, idx) => {
+          const noteKey = `${book.id}_${idx}`;
+          const savedNote = localStorage.getItem('vp_note_' + noteKey) || '';
+          return `
+            <div class="chapter-item ${q ? 'open' : ''}" onclick="if(event.target.tagName!=='TEXTAREA') this.classList.toggle('open')">
+              <div class="chapter-top">
+                <span class="chapter-title">${ch.num}: ${ch.title}</span>
+                <span class="chapter-pages">${ch.pages}</span>
+              </div>
+              <div class="chapter-detail">
+                <p>${ch.summary}</p>
+                <div class="excerpt">&ldquo;${ch.excerpt}&rdquo;</div>
+                <textarea class="note-box" rows="2" placeholder="Personal study note for ${ch.num}..." oninput="saveNote('${noteKey}', this.value)">${savedNote}</textarea>
+              </div>
+            </div>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="book-header">
+            <div>
+              <span class="badge">${book.badge}</span>
+              <h2 class="book-title">${book.title}</h2>
+            </div>
+          </div>
+          <p class="book-summary">${book.summary}</p>
+          ${imgHtml}
+          <div class="chapter-list">${chHtml}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function calcCosmicTime() {
+      const m = parseFloat(document.getElementById('mahaInput').value) || 0;
+      const years = m * 4320000;
+      const rows = [
+        ["Human Years", years.toLocaleString()],
+        ["Divine Years (Deva Years)", (years / 360).toLocaleString()],
+        ["Satya Yuga Equivalent (40%)", (years * 0.4).toLocaleString() + " yrs"],
+        ["Treta Yuga Equivalent (30%)", (years * 0.3).toLocaleString() + " yrs"],
+        ["Dwapara Yuga Equivalent (20%)", (years * 0.2).toLocaleString() + " yrs"],
+        ["Kali Yuga Equivalent (10%)", (years * 0.1).toLocaleString() + " yrs"],
+        ["Manwantaras (~71.43 Mahayugas)", (m / 71.42857).toFixed(4)],
+        ["Kalpas / Days of Brahma (1,000 Mahayugas)", (m / 1000).toFixed(5)]
+      ];
+      document.getElementById('timeOutput').innerHTML = rows.map(r =>
+        `<div class="time-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`
+      ).join('');
+    }
+
+    function renderLokas() {
+      document.getElementById('lokasList').innerHTML = LOKAS_DATA.map(l => `
+        <div class="time-row" style="flex-direction:column; gap:0.2rem;">
+          <div><span class="badge">${l.realm}</span> <strong>${l.name}</strong></div>
+          <span style="color:var(--text-muted); font-size:0.88rem;">${l.desc}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderGlossary() {
+      const q = document.getElementById('glossarySearch').value.toLowerCase().trim();
+      const items = GLOSSARY_DATA.filter(g => !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q));
+      document.getElementById('glossaryContainer').innerHTML = items.map(g => `
+        <div class="tool-panel">
+          <span class="badge">${g.cat}</span>
+          <h3 style="margin-top:0.4rem;">${g.term}</h3>
+          <p style="font-size:0.93rem;">${g.def}</p>
+        </div>
+      `).join('');
+    }
+
+    renderBooks();
+    calcCosmicTime();
+    renderLokas();
+    renderGlossary();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

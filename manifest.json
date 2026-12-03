@@ -1,0 +1,24 @@
+{
+  "name": "The Vishnu Purana \u2014 Interactive Study Companion",
+  "short_name": "Vishnu Purana",
+  "description": "Interactive reader, cosmography explorer, and study companion for H.H. Wilson's 1840 translation of The Vishnu Purana.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#1E3A5F",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
